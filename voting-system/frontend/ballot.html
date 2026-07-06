@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cast Your Vote - Bharat Digital Vote</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header"><div class="bar" id="navBar"></div></header>
+
+<main>
+  <div class="container" style="max-width:640px;">
+    <p class="breadcrumb" id="breadcrumb"></p>
+
+    <div id="alreadyVotedView" class="card hidden">
+      <div class="ink-stamp"></div>
+      <h1 style="text-align:center;">You have already voted</h1>
+      <p class="lede" style="text-align:center;margin:0 auto;">Our records show you have already completed your voting for this election. Each voter may cast one vote per election.</p>
+      <a href="dashboard.html" class="btn primary block" style="text-decoration:none;margin-top:20px;">Back to Dashboard</a>
+    </div>
+
+    <div id="ballotView" class="hidden">
+      <p class="eyebrow" id="electionTitle">Election</p>
+      <h1>Cast your vote</h1>
+
+      <div class="card">
+        <h2 style="margin-bottom:2px;">Voter turnout so far</h2>
+        <p class="lede" id="turnoutText">Loading...</p>
+        <div class="turnout-bar"><span id="turnoutFill" style="width:0%;"></span></div>
+        <p class="field-hint">This shows how many registered voters have voted. It does not show votes received by any party.</p>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2>Choose your candidate</h2>
+        <div id="partyList"></div>
+
+        <div class="warning-note">
+          <b>Please note:</b> you can vote only once. Once you confirm your vote, it cannot be changed or cast again.
+        </div>
+
+        <button class="btn primary block" id="reviewBtn" disabled>Review &amp; Confirm Vote</button>
+        <p class="error-text hidden" id="ballotError"></p>
+      </div>
+    </div>
+
+    <!-- Confirmation modal -->
+    <div id="confirmModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,30,61,0.55);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div class="card" style="max-width:420px;width:100%;background:#fff;">
+        <h2>Confirm your final vote</h2>
+        <p class="lede">You are about to cast your vote for:</p>
+        <p style="font-size:1.2rem;font-weight:700;color:var(--ink-navy);" id="confirmPartyName"></p>
+        <p class="lede">This action is final. You will not be able to vote again in this election.</p>
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button class="btn secondary" id="cancelConfirm" style="flex:1;">Go back</button>
+          <button class="btn primary" id="finalConfirm" style="flex:1;">Confirm Vote</button>
+        </div>
+        <p class="error-text hidden" id="confirmError"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ballot.js"></script>
+</body>
+</html>

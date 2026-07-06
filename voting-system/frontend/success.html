@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vote Recorded - Bharat Digital Vote</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header"><div class="bar" id="navBar"></div></header>
+
+<main>
+  <div class="container" style="max-width:480px;text-align:center;">
+    <div class="card">
+      <div class="ink-stamp"></div>
+      <h1>You have successfully done your voting</h1>
+      <p class="lede" style="margin:0 auto;">Thank you for participating in India's democratic process. Your vote has been recorded securely and anonymously.</p>
+      <div id="receiptBox" class="card" style="margin-top:20px;background:var(--paper);text-align:left;"></div>
+      <a href="dashboard.html" class="btn primary block" style="text-decoration:none;margin-top:20px;">Back to Dashboard</a>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+  renderNav("navBar");
+  Session.requireLogin();
+  const receipt = JSON.parse(localStorage.getItem("dvs_last_receipt") || "null");
+  if (receipt) {
+    document.getElementById("receiptBox").innerHTML = `
+      <p style="margin:0 0 6px;"><b>Election:</b> ${receipt.election}</p>
+      <p style="margin:0;color:var(--text-muted);font-size:0.85rem;" class="mono">Recorded at: ${new Date(receipt.votedAt).toLocaleString("en-IN")}</p>
+    `;
+  } else {
+    document.getElementById("receiptBox").innerHTML = `<p class="lede">Voting receipt unavailable for this session.</p>`;
+  }
+</script>
+</body>
+</html>

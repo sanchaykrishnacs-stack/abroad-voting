@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bharat Digital Vote - Login</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header"><div class="bar" id="navBar"></div></header>
+
+<main>
+  <div class="container" style="max-width:520px;">
+    <p class="eyebrow">Voter Login</p>
+    <h1>Vote from anywhere in the world</h1>
+    <p class="lede">For Indian citizens abroad and personnel on election duty. Log in with your Mobile Number, Aadhaar Number, or Voter ID to continue.</p>
+
+    <div class="card" style="margin-top:24px;">
+      <div id="step-identifier">
+        <label>Login using</label>
+        <div class="id-type-toggle">
+          <button type="button" class="active" data-type="mobile">Mobile Number</button>
+          <button type="button" data-type="aadhar">Aadhaar Number</button>
+          <button type="button" data-type="voterId">Voter ID</button>
+        </div>
+
+        <label for="identifierInput" id="identifierLabel">Registered mobile number</label>
+        <input type="text" id="identifierInput" placeholder="e.g. 9876543210" autocomplete="off" />
+        <p class="field-hint">A one-time password (OTP) will be sent to the mobile number registered against this record.</p>
+
+        <button class="btn primary block" id="sendOtpBtn" style="margin-top:18px;">Send OTP</button>
+        <p class="error-text hidden" id="identifierError"></p>
+      </div>
+
+      <div id="step-otp" class="hidden">
+        <label for="otpInput">Enter the 6-digit OTP</label>
+        <input type="text" id="otpInput" maxlength="6" inputmode="numeric" placeholder="••••••" />
+        <p class="field-hint" id="otpSentHint"></p>
+        <div id="demoOtpBanner" class="helper-banner hidden"></div>
+
+        <button class="btn primary block" id="verifyOtpBtn" style="margin-top:18px;">Verify &amp; Login</button>
+        <button class="btn secondary block" id="backBtn" style="margin-top:10px;">Use a different ID</button>
+        <p class="error-text hidden" id="otpError"></p>
+      </div>
+    </div>
+
+    <p class="footer-note">Trouble logging in? Visit <a href="help.html">Help</a> or <a href="contact.html">Contact Us</a>.</p>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

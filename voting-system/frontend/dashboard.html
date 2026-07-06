@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard - Bharat Digital Vote</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header"><div class="bar" id="navBar"></div></header>
+
+<main>
+  <div class="container">
+    <p class="eyebrow">Dashboard</p>
+    <h1 id="welcomeHeading">Welcome</h1>
+    <p class="lede" id="voterMeta"></p>
+
+    <div class="grid cols-2" style="margin-top:24px;">
+      <div class="card">
+        <h2>Your home constituency</h2>
+        <p id="homeConstituency" class="mono" style="color:var(--text-muted);"></p>
+        <a href="vote-select.html" class="btn primary block" style="margin-top:16px;text-decoration:none;">Vote Now</a>
+      </div>
+      <div class="card">
+        <h2>Need help?</h2>
+        <p class="lede">Find answers to common questions or reach the election-duty support desk.</p>
+        <a href="help.html" class="btn secondary" style="text-decoration:none;display:inline-block;margin-top:8px;">Help Center</a>
+        <a href="contact.html" class="btn secondary" style="text-decoration:none;display:inline-block;margin-top:8px;margin-left:8px;">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>Elections across India</h2>
+      <p class="lede" style="margin-bottom:4px;">Elections may be held in different states at different times.</p>
+      <div id="electionsList"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

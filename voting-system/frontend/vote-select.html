@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Select Constituency - Bharat Digital Vote</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header"><div class="bar" id="navBar"></div></header>
+
+<main>
+  <div class="container" style="max-width:560px;">
+    <p class="eyebrow">Vote</p>
+    <h1>Select your constituency</h1>
+    <p class="lede">Choose the state, district, taluk, and village where you are registered to vote.</p>
+
+    <div class="card" style="margin-top:24px;">
+      <label for="stateSelect">State</label>
+      <select id="stateSelect"><option value="">Select state</option></select>
+
+      <label for="districtSelect">District</label>
+      <select id="districtSelect" disabled><option value="">Select district</option></select>
+
+      <label for="talukSelect">Taluk</label>
+      <select id="talukSelect" disabled><option value="">Select taluk</option></select>
+
+      <label for="villageSelect">Village</label>
+      <select id="villageSelect" disabled><option value="">Select village</option></select>
+
+      <div id="electionInfo" class="helper-banner hidden" style="margin-top:20px;"></div>
+      <p class="error-text hidden" id="locError"></p>
+
+      <button class="btn primary block" id="continueBtn" style="margin-top:20px;" disabled>Continue to Ballot</button>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/vote-select.js"></script>
+</body>
+</html>
